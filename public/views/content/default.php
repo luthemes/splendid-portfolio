@@ -16,9 +16,17 @@
 					<?php the_archive_description( '<div class="section-header__description">', '</div>' ); ?>
 				</header>
 			<?php endif; ?>
-			<?php while ( have_posts() ) : the_post(); ?>
-				<?php Backdrop\View\display( 'entry' ); ?>
-			<?php endwhile; ?>
+			<?php if ( is_archive() && ! is_search() ) : ?>
+				<div class="grid grid--3">
+					<?php while ( have_posts() ) : the_post(); ?>
+						<?php Backdrop\View\display( 'entry', 'archive' ); ?>
+					<?php endwhile; ?>
+				</div>
+			<?php else : ?>
+				<?php while ( have_posts() ) : the_post(); ?>
+					<?php Backdrop\View\display( 'entry' ); ?>
+				<?php endwhile; ?>
+			<?php endif; ?>
 			<?php Backdrop\View\display( 'nav/pagination', 'posts' ); ?>
 		<?php else : ?>
 			<?php Backdrop\View\display( 'entry', 'none' ); ?>

@@ -12,12 +12,10 @@
  * @link      https://luthemes.com/portfolio/splendid-portfolio
  */
 
-// No header images ship with the theme, so a site picks or uploads its own in
-// Customize → Header Image. To offer some, put them in `public/images/headers/`
-// and list them here:
-//
-// 'default-header' => [
-//     'name' => 'Default Header',
-//     'url'  => get_template_directory_uri() . '/public/images/headers/default.jpg',
-// ],
-return [];
+// The bundled header image, offered in Customize → Header Image.
+return [
+	'header-image' => [
+		'name' => __( 'Header Image', 'splendid-portfolio' ),
+		'url'  => get_template_directory_uri() . '/public/images/header-image.jpg',
+	],
+];

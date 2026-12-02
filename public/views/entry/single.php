@@ -8,8 +8,8 @@
 		</div>
 	</header>
 	<?php if ( has_post_thumbnail() ) : ?>
-		<figure class="entry__thumbnail">
-			<?php the_post_thumbnail( SplendidPortfolio\Tools\Mod::get( 'theme_content_feature_image', SplendidPortfolio\Tools\Mod::fallback( 'featured_image_size' ) ) ); ?>
+		<figure class="entry__thumbnail <?php echo esc_attr( SplendidPortfolio\entry_thumbnail_alignwide() ); ?>">
+			<?php the_post_thumbnail( SplendidPortfolio\entry_thumbnail_size() ); ?>
 		</figure>
 	<?php endif; ?>
 	<div class="entry__content">

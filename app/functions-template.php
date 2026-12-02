@@ -74,16 +74,17 @@ function layout() {
 }
 
 /**
- * Whether the content shows the primary sidebar: not with the No Sidebar layout, or when the
- * sidebar has no widgets.
+ * Whether the content shows a sidebar: not with the No Sidebar layout, or when
+ * the sidebar has no widgets.
  *
  * @since  0.0.1
  * @access public
+ * @param  string  $location  The sidebar to check. Defaults to `primary`.
  * @return bool
  */
-function has_sidebar() {
+function has_sidebar( string $location = 'primary' ) {
 
-	return 'no-sidebar' !== layout() && is_active_sidebar( 'primary' );
+	return 'no-sidebar' !== layout() && is_active_sidebar( $location );
 }
 
 /**
@@ -92,13 +93,14 @@ function has_sidebar() {
  *
  * @since  0.0.1
  * @access public
+ * @param  string  $location  The sidebar to check. Defaults to `primary`.
  * @return string
  */
-function content_class() {
+function content_class( string $location = 'primary' ) {
 
 	$classes = [ 'app-content', 'container' ];
 
-	if ( has_sidebar() ) {
+	if ( has_sidebar( $location ) ) {
 		$classes[] = 'left-sidebar' === layout() ? 'app-content--sidebar-left' : 'app-content--sidebar-right';
 	}
 
@@ -106,23 +108,112 @@ function content_class() {
 }
 
 /**
- * Displays the primary sidebar next to the content when the layout has one.
+ * Displays a sidebar next to the content when the layout has one.
  *
  * In the customizer preview it's also printed, hidden, with the No Sidebar layout, so the
  * Layout setting can show and hide it without reloading the preview.
  *
  * @since  0.0.1
  * @access public
+ * @param  string  $location  The sidebar to display. Defaults to `primary`.
  * @return void
  */
-function display_sidebar() {
+function display_sidebar( string $location = 'primary' ) {
 
-	$preview = is_customize_preview() && is_active_sidebar( 'primary' );
+	$preview = is_customize_preview() && is_active_sidebar( $location );
 
-	if ( has_sidebar() || $preview ) {
+	if ( has_sidebar( $location ) || $preview ) {
 		\Backdrop\View\display( 'sidebar', 'primary', [
-			'location' => 'primary',
-			'hidden'   => ! has_sidebar(),
+			'location' => $location,
+			'hidden'   => ! has_sidebar( $location ),
 		] );
 	}
 }
+
+/**
+ * Returns the featured image size for a post entry, by the global layout:
+ * the large thumbnails with no sidebar, the medium thumbnails with one.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return string
+ */
+function entry_thumbnail_size() {
+
+	return 'no-sidebar' === layout() ? 'splendid-portfolio-large-thumbnails' : 'splendid-portfolio-medium-thumbnails';
+}
+
+/**
+ * Returns the `alignwide` class for a post thumbnail with no sidebar, so it
+ * stretches past the narrow content column.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return string
+ */
+function entry_thumbnail_alignwide() {
+
+	return 'no-sidebar' === layout() ? 'alignwide' : '';
+}
+
+/**
+ * Displays the portfolio title for the home page's portfolio section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_portfolio_title() {
+
+	$title = Tools\Mod::get( 'custom_portfolio_title' );
+
+	if ( $title ) {
+		echo esc_html( $title );
+	}
+}
+
+/**
+ * Displays the portfolio description for the home page's portfolio section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_portfolio_description() {
+
+	$description = Tools\Mod::get( 'custom_portfolio_description' );
+
+	if ( $description ) {
+		echo esc_html( $description );
+	}
+}
+
+/**
+ * Registers the Home, Left Sidebar and Right Sidebar page templates.
+ *
+ * The template files live in the views folder; the template manager adds them
+ * to the Template dropdown for pages. The hierarchy already uses a page's
+ * assigned template first.
+ *
+ * @since  0.0.1
+ * @access public
+ * @param  \Backdrop\Template\Manager\Templates $templates  Templates collection.
+ * @return void
+ */
+add_action( 'backdrop/templates/register', function( $templates ) {
+
+	$templates->add( 'template-home.php', [
+		'label'      => __( 'Home', 'splendid-portfolio' ),
+		'post_types' => [ 'page' ],
+	] );
+
+	$templates->add( 'template-left-sidebar.php', [
+		'label'      => __( 'Left Sidebar', 'splendid-portfolio' ),
+		'post_types' => [ 'page' ],
+	] );
+
+	$templates->add( 'template-right-sidebar.php', [
+		'label'      => __( 'Right Sidebar', 'splendid-portfolio' ),
+		'post_types' => [ 'page' ],
+	] );
+} );

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0949bd02baa443554c5d8be8eec7868e",
+    "content-hash": "543976e6a25a57fa0b52bbd3688b7dc4",
     "packages": [
         {
             "name": "backdrop-dev/attr",
@@ -463,6 +463,56 @@
             },
             "time": "2026-11-17T19:49:28+00:00",
             "published-time": "2026-11-17T19:49:50+00:00"
+        },
+        {
+            "name": "backdrop-dev/template-manager",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/backdrop-dev/template-manager.git",
+                "reference": "86720a8644f39405f0f4e7ec44ee9f3ff97d32e7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/backdrop-dev/template-manager/zipball/86720a8644f39405f0f4e7ec44ee9f3ff97d32e7",
+                "reference": "86720a8644f39405f0f4e7ec44ee9f3ff97d32e7",
+                "shasum": ""
+            },
+            "require": {
+                "backdrop-dev/framework": "^2.0",
+                "backdrop-dev/tools": "^1.0",
+                "php": ">=7.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Backdrop\\Template\\Manager\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Benjamin Lu",
+                    "email": "benlumia007@gmail.com",
+                    "homepage": "https://benjlu.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Custom templates for registering custom post templates, it works for any object type (e.g., post, term, user, etc.), but does not add any UI elements of its own.",
+            "homepage": "https://github.com/backdrop-dev/template-manager",
+            "keywords": [
+                "classicpress",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/backdrop-dev/template-manager/issues",
+                "source": "https://github.com/backdrop-dev/template-manager/tree/v1.0.0"
+            },
+            "time": "2026-11-17T21:51:46+00:00",
+            "published-time": "2026-11-17T21:52:13+00:00"
         },
         {
             "name": "backdrop-dev/theme",

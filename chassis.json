@@ -1,20 +1,85 @@
 {
 	"$schema": "https://raw.githubusercontent.com/techkodeninja/chassis/develop/schemas/chassis.schema.json",
 	"settings": {
-		"palette": {},
-		"font": {},
-		"layout": {}
+		"font": {
+			"body": "\"Merriweather\", serif",
+			"heading": "\"Fira Sans\", sans-serif"
+		},
+		"layout": {
+			"narrow": "40rem",
+			"sidebar": "20.5rem",
+			"width": "72.75rem"
+		},
+		"palette": {}
 	},
 	"styles": {
-		"color": {},
-		"elements": {},
-		"header": {},
-		"primary-menu": {},
-		"menu-button": {},
-		"content": {},
-		"post": {},
-		"widget": {},
+		"color": {
+			"accent": "#000000",
+			"accent-text": "#ffffff",
+			"alt": "#eeeeee",
+			"background": "#ffffff",
+			"divider": "#cccccc",
+			"muted": "#606060",
+			"text": "#000000"
+		},
 		"comments": {},
-		"footer": {}
+		"content": {
+			"spacing": {
+				"gap": "2.25rem",
+				"padding": "1.125rem"
+			}
+		},
+		"elements": {},
+		"footer": {
+			"color": {
+				"background": "#000000",
+				"text": "#ffffff"
+			}
+		},
+		"header": {
+			"color": {
+				"background": "#000000",
+				"text": "#ffffff"
+			},
+			"spacing": {
+				"padding": "0"
+			}
+		},
+		"menu-button": {
+			"border": "1px solid #ffffff",
+			"color": {
+				"background": "#000000",
+				"text": "#ffffff"
+			},
+			"position": "top-right"
+		},
+		"post": {
+			"border": {
+				"style": "none"
+			},
+			"color": {
+				"background": "#ffffff"
+			},
+			"spacing": {
+				"padding": "0"
+			}
+		},
+		"primary-menu": {
+			"link": {
+				"spacing": {
+					"padding": "0.75em"
+				}
+			}
+		},
+		"social-menu": {
+			"alignment": "flex-end",
+			"icon": {
+				"size": "1.625rem"
+			}
+		},
+		"typography": {
+			"line-height": "1.8"
+		},
+		"widget": {}
 	}
 }

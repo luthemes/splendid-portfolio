@@ -5,5 +5,5 @@
 			<?php comments_template(); ?>
 		<?php endwhile; ?>
 	</main>
-	<?php SplendidPortfolio\display_sidebar(); ?>
+	<?php SplendidPortfolio\display_sidebar( 'secondary' ); ?>
 </div>

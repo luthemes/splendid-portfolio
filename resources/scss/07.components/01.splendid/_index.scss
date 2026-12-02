@@ -1,0 +1,302 @@
+////
+/// Splendid Portfolio's own styles.
+///
+/// The page skeleton, the menu, posts, widgets, comments and the other shared
+/// pieces come from Chassis, styled by `chassis.json`. This partial holds only
+/// what makes Splendid Portfolio itself: the social strip, the logo and the
+/// header-image hero, the portfolio grid and its captions, and the entry
+/// rules the original theme had (centered headers, sticky posts, the narrow
+/// no-sidebar column).
+///
+/// @group  Styles
+/// @author Benjamin Lu <benlumia007@gmail.com>
+/// @link   https://luthemes.com/portfolio/splendid-portfolio
+////
+
+// -----------------------------------------------------------------------------
+// Social strip above the masthead.
+// -----------------------------------------------------------------------------
+.social-navigation {
+	background: #000000;
+
+	.site-social {
+		margin: 0 auto;
+		max-width: 1134px;
+		padding: 0.563rem;
+
+		.social-menu {
+			a {
+				color: #ffffff;
+			}
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Masthead: logo and primary navigation.
+// -----------------------------------------------------------------------------
+.app-header {
+	.logo-navigation {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		margin: 0 auto;
+		max-width: 1170px;
+
+		.site-logo {
+			.site-icon {
+				display: block;
+				height: auto;
+				max-width: 100%;
+			}
+
+			.site-firstletter {
+				border: 0.125rem solid #000000;
+				color: #ffffff;
+				font-weight: 700;
+				float: left;
+				margin: 0.5rem;
+				line-height: 2.125rem;
+				height: 2.125rem;
+				width: 2.125rem;
+				text-align: center;
+				text-transform: uppercase;
+
+				&:hover {
+					background: #ffffff;
+					color: #000000;
+					border: 0.125rem solid red;
+				}
+			}
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Header-image hero under the masthead.
+// -----------------------------------------------------------------------------
+.header-image {
+	.site-branding {
+		padding: 10rem 1.125rem;
+		text-align: center;
+
+		.site-title {
+			font-size: 3.125rem;
+			margin: 0;
+			padding: 0;
+			text-shadow: 0.125rem 0.125rem #000000;
+
+			a {
+				color: #ffffff;
+				text-decoration: none;
+			}
+		}
+
+		.site-description {
+			color: #ffffff;
+			margin: 0.7rem;
+			text-shadow: 0.125rem 0.125rem #000000;
+		}
+	}
+}
+
+@media screen and ( max-width: 600px ) {
+	.header-image {
+		.site-branding {
+			padding: 3rem 1.125rem;
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Entries: centered headers, sticky posts, narrow no-sidebar column.
+// -----------------------------------------------------------------------------
+.home,
+.blog {
+	article {
+		&.post {
+			box-sizing: border-box;
+			margin-bottom: 3rem;
+
+			&:last-of-type {
+				margin-bottom: 1.125rem;
+			}
+
+			&.sticky {
+				background: #eeeeee;
+				padding: 1.125rem;
+			}
+
+			.entry__header {
+				text-align: center;
+
+				.entry__title {
+					margin: 0;
+					padding: 0;
+				}
+			}
+
+			.entry__metadata {
+				margin: 0.2rem 0;
+			}
+		}
+	}
+}
+
+.single {
+	article {
+		&.post,
+		&.backdrop-portfolio {
+			box-sizing: border-box;
+			margin-bottom: 1.125rem;
+
+			&.sticky {
+				background: #eeeeee;
+				padding: 1.125rem;
+			}
+
+			.entry__header {
+				padding: 1.125rem;
+				text-align: center;
+
+				.entry__title {
+					margin: 0;
+					padding: 0;
+				}
+			}
+
+			.entry__metadata {
+				margin: 0.2rem 0;
+			}
+		}
+	}
+}
+
+// The no-sidebar column is narrow and centered, like the original.
+.home,
+.blog,
+.single,
+.page {
+	.app-content:not(.app-content--sidebar-left):not(.app-content--sidebar-right) {
+		.app-main {
+			margin: 0 auto;
+			max-width: 40rem;
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Archive grid.
+// -----------------------------------------------------------------------------
+.archive {
+	.section-header {
+		padding: 1.125rem;
+		text-align: center;
+	}
+
+	.grid {
+		list-style: none;
+		margin: 1.125rem 0 0;
+		padding: 0;
+
+		.entry {
+			margin-bottom: 0;
+
+			.entry__thumbnail {
+				img {
+					box-shadow: 0 2px 5px #cccccc;
+				}
+			}
+
+			.entry__header {
+				text-align: center;
+
+				.entry__title {
+					font-size: 1.75rem;
+					margin: 0;
+					padding: 0;
+				}
+			}
+
+			.entry__metadata {
+				font-size: 0.813rem;
+			}
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Portfolio: the home section and the archive.
+// -----------------------------------------------------------------------------
+.site-portfolio {
+	background: #ffffff;
+
+	.portfolio-container {
+		box-sizing: border-box;
+		margin: 0 auto;
+		max-width: 72.75rem;
+		padding: 1.125rem;
+
+		.portfolio-header {
+			text-align: center;
+
+			.portfolio-title {
+				margin: 0;
+				padding: 0;
+			}
+		}
+
+		.portfolio-content {
+			margin-top: 1.125rem;
+
+			.grid {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+		}
+	}
+}
+
+@media screen and ( max-width: 600px ) {
+	.site-portfolio {
+		.portfolio-container {
+			.portfolio-content {
+				.grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		}
+	}
+}
+
+// Captions under portfolio thumbnails.
+.wp-caption {
+	background: #eeeeee;
+	padding: 0.5rem;
+	text-align: center;
+
+	.wp-caption-text {
+		.portfolio-title {
+			margin: 0;
+			padding: 0;
+
+			a {
+				border-bottom: none;
+			}
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
+// Footer.
+// -----------------------------------------------------------------------------
+.app-footer {
+	line-height: 1.875rem;
+	padding: 1.125rem;
+	text-align: center;
+
+	a {
+		color: #ffffff;
+	}
+}

@@ -39,7 +39,14 @@ return [
 	# Handles the content theme mods.
 	'theme_content_layout' => 'left-sidebar',
 
-	'featured_image_size' => 'splendid-portfolio-landscape-medium',
+	# ----------------------------------------------------------------------
+	# Theme: Home
+	# ----------------------------------------------------------------------
+	#
+	# Handles the home template's portfolio section.
+	'custom_portfolio_display'     => false,
+	'custom_portfolio_title'       => __( 'Portfolio', 'splendid-portfolio' ),
+	'custom_portfolio_description' => __( 'Some of my recent works.', 'splendid-portfolio' ),
 
 	# ----------------------------------------------------------------------
 	# Theme: Footer

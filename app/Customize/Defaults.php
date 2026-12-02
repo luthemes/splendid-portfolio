@@ -39,11 +39,9 @@ class Defaults implements Bootable {
 
 		add_filter( 'backdrop/customize/layout',         '__return_true' );
 		add_filter( 'backdrop/customize/footer_credit',  '__return_true' );
-		add_filter( 'backdrop/customize/featured_image', '__return_true' );
 
-		add_filter( 'backdrop/customize/layout_args',         [ $this, 'layout'        ] );
-		add_filter( 'backdrop/customize/footer_credit_args',  [ $this, 'footerCredit'  ] );
-		add_filter( 'backdrop/customize/featured_image_args', [ $this, 'featuredImage' ] );
+		add_filter( 'backdrop/customize/layout_args',        [ $this, 'layout'       ] );
+		add_filter( 'backdrop/customize/footer_credit_args', [ $this, 'footerCredit' ] );
 	}
 
 	/**
@@ -85,25 +83,6 @@ class Defaults implements Bootable {
 			'render_callback'    => function() {
 				return Footer::renderCredit();
 			},
-		] );
-	}
-
-	/**
-	 * Featured image size: Customize -> Theme: Content -> Feature Image.
-	 *
-	 * @since  0.0.1
-	 * @access public
-	 * @param  array  $args
-	 * @return array
-	 */
-	public function featuredImage( array $args ): array {
-
-		return array_merge( $args, [
-			'title'     => esc_html__( 'Feature Image', 'splendid-portfolio' ),
-			'label'     => esc_html__( 'Feature Image Size', 'splendid-portfolio' ),
-			'choices'   => App::resolve( 'image/sizes' )->customizeChoices(),
-			'default'   => Mod::fallback( 'featured_image_size' ),
-			'transport' => 'refresh',
 		] );
 	}
 }

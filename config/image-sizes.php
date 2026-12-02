@@ -13,19 +13,25 @@
 
  return [
 
-	'splendid-portfolio-landscape-small' => [
-		'label'  => __( 'Landscape: Small', 'splendid-portfolio' ),
-		'width'  => 640,
-		'height' => 360
+	// Small: the home blog thumbnails.
+	'splendid-portfolio-small-thumbnails' => [
+		'label'  => __( 'Small Thumbnails', 'splendid-portfolio' ),
+		'width'  => 324,
+		'height' => 324,
+		'crop'   => true,
 	],
-	'splendid-portfolio-landscape-medium' => [
-		'label'  => __( 'Landscape: Medium', 'splendid-portfolio' ),
-		'width'  => 800,
-		'height' => 450
+	// Medium: content with a sidebar.
+	'splendid-portfolio-medium-thumbnails' => [
+		'label'  => __( 'Medium Thumbnails', 'splendid-portfolio' ),
+		'width'  => 810,
+		'height' => 396,
+		'crop'   => true,
 	],
-	'splendid-portfolio-landscape-large' => [
-		'label'  => __( 'Landscape: Large', 'splendid-portfolio' ),
-		'width'  => 1132,
-		'height' => 637
+	// Large: content with no sidebar, and portfolio items.
+	'splendid-portfolio-large-thumbnails' => [
+		'label'  => __( 'Large Thumbnails', 'splendid-portfolio' ),
+		'width'  => 1170,
+		'height' => 614,
+		'crop'   => true,
 	],
 ];

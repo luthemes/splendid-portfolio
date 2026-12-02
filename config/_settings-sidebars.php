@@ -18,6 +18,14 @@ return [
         'name'        => __( 'Primary Sidebar', 'splendid-portfolio' ),
         'description' => __( 'The main sidebar for widgets alongside primary content.', 'splendid-portfolio' )
     ],
+    'secondary' => [
+        'name'        => __( 'Secondary Sidebar', 'splendid-portfolio' ),
+        'description' => __( 'The sidebar for pages.', 'splendid-portfolio' )
+    ],
+    'portfolio' => [
+        'name'        => __( 'Portfolio Sidebar', 'splendid-portfolio' ),
+        'description' => __( 'The sidebar for single portfolio items.', 'splendid-portfolio' )
+    ],
     'footer' => [
         'name'        => __( 'Footer Sidebar', 'splendid-portfolio' ),
         'description' => __( 'A widget area displayed in the footer section of the site.', 'splendid-portfolio' )

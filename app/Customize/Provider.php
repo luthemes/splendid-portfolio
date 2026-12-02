@@ -14,6 +14,7 @@
 namespace SplendidPortfolio\Customize;
 
 use Backdrop\Core\ServiceProvider;
+use SplendidPortfolio\Customize\Home\Component as HomeComponent;
 
 /**
  * Customize service provider.
@@ -32,8 +33,12 @@ class Provider extends ServiceProvider {
 	 */
 	public function register(): void {
 
+		$this->app->singleton( HomeComponent::class, function() {
+			return new HomeComponent();
+		} );
+
 		$this->app->singleton( Component::class, function() {
-			return new Component();
+			return new Component( [ HomeComponent::class ] );
 		} );
 	}
 

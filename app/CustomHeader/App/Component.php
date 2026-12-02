@@ -56,11 +56,12 @@ class Component implements Bootable {
 
 		// Enable custom header support
 		add_theme_support('custom-header', [
-			'default-image' => '',
-			'width'         => 1600,
-			'height'        => 400,
-			'flex-height'   => true,
-			'flex-width'    => true,
+			'default-image'      => get_parent_theme_file_uri( '/public/images/header-image.jpg' ),
+			'default-text-color' => 'ffffff',
+			'width'              => 2000,
+			'height'             => 1200,
+			'flex-height'        => false,
+			'flex-width'         => false,
 		]);
 
 		// Register headers on `after_setup_theme`.
