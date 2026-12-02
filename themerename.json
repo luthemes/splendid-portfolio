@@ -1,0 +1,24 @@
+{
+    "from": {
+        "Author": "Benjamin Lu",
+        "AuthorEmail": "benlumia007@gmail.com",
+        "AuthorUri": "https://luthemes.com",
+        "Description": "Splendid Portfolio is a portfolio theme built on the Backdrop framework 2.0.",
+        "Name": "Splendid Portfolio",
+        "Namespace": "SplendidPortfolio",
+        "Slug": "splendid-portfolio",
+        "Uri": "https://luthemes.com/portfolio/splendid-portfolio",
+        "Year": "2026"
+    },
+    "to": {
+        "Author": "Benjamin Lu",
+        "AuthorEmail": "benlumia007@gmail.com",
+        "AuthorUri": "https://luthemes.com",
+        "Description": "Splendid Portfolio is a portfolio theme built on the Backdrop framework 2.0.",
+        "Name": "Splendid Portfolio",
+        "Namespace": "SplendidPortfolio",
+        "Slug": "splendid-portfolio",
+        "Uri": "https://luthemes.com/portfolio/splendid-portfolio",
+        "Year": "2026"
+    }
+}
