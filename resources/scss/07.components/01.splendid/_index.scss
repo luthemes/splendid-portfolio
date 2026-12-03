@@ -88,6 +88,7 @@
 	article {
 		&.post {
 			box-sizing: border-box;
+			border-bottom: none;
 			margin-bottom: 3rem;
 
 			&:last-of-type {
@@ -175,6 +176,12 @@
 .archive {
 	.section-header {
 		padding: 1.125rem;
+		text-align: center;
+	}
+
+	// The portfolio archive's own title ("Portfolio") sits in an
+	// `.entry__header`, not a `.section-header`, so center it here.
+	.entry__header {
 		text-align: center;
 	}
 
