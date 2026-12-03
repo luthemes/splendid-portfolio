@@ -94,8 +94,8 @@ add_action( 'wp_enqueue_scripts', function() {
 
 	$value      = display_header_text() ? sprintf( 'color: #%s', esc_html( $text_color ) ) : 'display: none;';
 	$custom_css = "
-		.header-image .site-title a,
-		.header-image .site-description {
+		.header-image .header-image__title a,
+		.header-image .header-image__description {
 			{$value}
 		}
 	";

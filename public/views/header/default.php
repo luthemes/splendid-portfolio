@@ -18,20 +18,20 @@
 <div class="app">
 
 	<div id="social" class="social-navigation">
-		<div class="site-social">
+		<div class="social-navigation__inner">
 			<?php $engine->display( 'nav/menu', 'social', [ 'location' => 'social' ] ); ?>
 		</div>
 	</div>
 
 	<header id="masthead" class="app-header">
-		<div class="logo-navigation">
-			<div class="site-logo">
+		<div class="app-header__inner">
+			<div class="app-header__logo">
 				<?php $site_title = get_bloginfo( 'name' ); ?>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 					<?php if ( has_site_icon() ) : ?>
-						<img class="site-icon" src="<?php echo esc_url( get_site_icon_url( 270 ) ); ?>" alt="<?php echo esc_attr( $site_title ); ?>">
+						<img class="app-header__icon" src="<?php echo esc_url( get_site_icon_url( 270 ) ); ?>" alt="<?php echo esc_attr( $site_title ); ?>">
 					<?php else : ?>
-						<h2 class="site-firstletter" aria-hidden="true"><?php echo esc_html( substr( $site_title, 0, 1 ) ); ?></h2>
+						<h2 class="app-header__first-letter" aria-hidden="true"><?php echo esc_html( substr( $site_title, 0, 1 ) ); ?></h2>
 					<?php endif; ?>
 				</a>
 			</div>
@@ -42,14 +42,14 @@
 	</header>
 
 	<div class="header-image">
-		<div class="site-branding">
+		<div class="header-image__branding">
 			<?php Backdrop\Theme\Site\display_site_title( [
 				'tag'   => is_front_page() ? 'h1' : 'p',
-				'class' => 'site-title',
+				'class' => 'header-image__title',
 			] ); ?>
 			<?php Backdrop\Theme\Site\display_site_description( [
 				'tag'   => 'p',
-				'class' => 'site-description',
+				'class' => 'header-image__description',
 			] ); ?>
 		</div>
 	</div>
