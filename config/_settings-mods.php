@@ -43,10 +43,14 @@ return [
 	# Theme: Home
 	# ----------------------------------------------------------------------
 	#
-	# Handles the home template's portfolio section.
+	# Handles the home template's portfolio and blog sections.
 	'custom_portfolio_display'     => false,
 	'custom_portfolio_title'       => __( 'Portfolio', 'splendid-portfolio' ),
 	'custom_portfolio_description' => __( 'Some of my recent works.', 'splendid-portfolio' ),
+
+	'custom_blog_display'          => false,
+	'custom_blog_title'            => __( 'Blog', 'splendid-portfolio' ),
+	'custom_blog_description'      => __( 'Some of my recent posts.', 'splendid-portfolio' ),
 
 	# ----------------------------------------------------------------------
 	# Theme: Footer

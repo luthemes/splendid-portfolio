@@ -3,8 +3,9 @@
  * Home customizer component.
  *
  * Adds the Home Section panel for the Home page template: a Custom Portfolio
- * section with a display toggle, a title and a description, shown above the
- * portfolio grid on the home page.
+ * section and a Custom Blog section, each with a display toggle, a title and
+ * a description, shown above the portfolio grid and the latest posts on the
+ * home page.
  *
  * @package   Splendid Portfolio
  * @author    Benjamin Lu <benlumia007@gmail.com>
@@ -46,7 +47,7 @@ class Component extends Customizable {
 	}
 
 	/**
-	 * Registers the Custom Portfolio section.
+	 * Registers the Custom Portfolio and Custom Blog sections.
 	 *
 	 * @since  0.0.1
 	 * @access public
@@ -60,10 +61,16 @@ class Component extends Customizable {
 			'panel'    => 'home_panel',
 			'priority' => 5,
 		] );
+
+		$manager->add_section( 'custom_blog', [
+			'title'    => esc_html__( 'Custom Blog', 'splendid-portfolio' ),
+			'panel'    => 'home_panel',
+			'priority' => 10,
+		] );
 	}
 
 	/**
-	 * Registers the portfolio display, title and description settings.
+	 * Registers the portfolio and blog display, title and description settings.
 	 *
 	 * @since  0.0.1
 	 * @access public
@@ -86,10 +93,25 @@ class Component extends Customizable {
 			'default'           => Mod::fallback( 'custom_portfolio_description' ),
 			'sanitize_callback' => 'sanitize_textarea_field',
 		] );
+
+		$manager->add_setting( 'custom_blog_display', [
+			'default'           => Mod::fallback( 'custom_blog_display' ),
+			'sanitize_callback' => [ Sanitize::class, 'checkbox' ],
+		] );
+
+		$manager->add_setting( 'custom_blog_title', [
+			'default'           => Mod::fallback( 'custom_blog_title' ),
+			'sanitize_callback' => 'sanitize_text_field',
+		] );
+
+		$manager->add_setting( 'custom_blog_description', [
+			'default'           => Mod::fallback( 'custom_blog_description' ),
+			'sanitize_callback' => 'sanitize_textarea_field',
+		] );
 	}
 
 	/**
-	 * Registers the portfolio display, title and description controls.
+	 * Registers the portfolio and blog display, title and description controls.
 	 *
 	 * @since  0.0.1
 	 * @access public
@@ -117,6 +139,27 @@ class Component extends Customizable {
 			'type'     => 'textarea',
 			'section'  => 'custom_portfolio',
 			'settings' => 'custom_portfolio_description',
+		] );
+
+		$manager->add_control( 'custom_blog_display', [
+			'label'    => esc_html__( 'Enable Blog', 'splendid-portfolio' ),
+			'type'     => 'checkbox',
+			'section'  => 'custom_blog',
+			'settings' => 'custom_blog_display',
+		] );
+
+		$manager->add_control( 'custom_blog_title', [
+			'label'    => esc_html__( 'Title', 'splendid-portfolio' ),
+			'type'     => 'text',
+			'section'  => 'custom_blog',
+			'settings' => 'custom_blog_title',
+		] );
+
+		$manager->add_control( 'custom_blog_description', [
+			'label'    => esc_html__( 'Description', 'splendid-portfolio' ),
+			'type'     => 'textarea',
+			'section'  => 'custom_blog',
+			'settings' => 'custom_blog_description',
 		] );
 	}
 }

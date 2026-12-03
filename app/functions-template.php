@@ -189,6 +189,38 @@ function display_portfolio_description() {
 }
 
 /**
+ * Displays the blog title for the home page's blog section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_blog_title() {
+
+	$title = Tools\Mod::get( 'custom_blog_title' );
+
+	if ( $title ) {
+		echo esc_html( $title );
+	}
+}
+
+/**
+ * Displays the blog description for the home page's blog section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_blog_description() {
+
+	$description = Tools\Mod::get( 'custom_blog_description' );
+
+	if ( $description ) {
+		echo esc_html( $description );
+	}
+}
+
+/**
  * Registers the Home, Left Sidebar and Right Sidebar page templates.
  *
  * The template files live in the views folder; the template manager adds them

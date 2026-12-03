@@ -226,6 +226,49 @@
 	}
 }
 
+// -----------------------------------------------------------------------------
+// Blog: the home section.
+// -----------------------------------------------------------------------------
+.site-blog {
+	background: #ffffff;
+
+	&__container {
+		box-sizing: border-box;
+		margin: 0 auto;
+		max-width: 72.75rem;
+		padding: 1.125rem;
+	}
+
+	&__header {
+		text-align: center;
+	}
+
+	&__title {
+		margin: 0;
+		padding: 0;
+	}
+
+	&__content {
+		margin-top: 1.125rem;
+
+		.grid {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+	}
+}
+
+@media screen and ( max-width: 600px ) {
+	.site-blog {
+		&__content {
+			.grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	}
+}
+
 // Captions under portfolio thumbnails.
 .wp-caption {
 	background: #eeeeee;
