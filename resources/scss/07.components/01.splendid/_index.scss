@@ -3,32 +3,13 @@
 ///
 /// The page skeleton, the menu, posts, widgets, comments and the other shared
 /// pieces come from Chassis, styled by `chassis.json`. This partial holds only
-/// what makes Splendid Portfolio itself: the social strip, the masthead branding, the portfolio grid and its captions, and the entry
+/// what makes Splendid Portfolio itself: the masthead branding, the social icons in the footer, the portfolio grid and its captions, and the entry
 /// rules the original theme had (centered headers, sticky posts, the narrow no-sidebar column).
 ///
 /// @group  Styles
 /// @author Benjamin Lu <benlumia007@gmail.com>
 /// @link   https://luthemes.com/portfolio/splendid-portfolio
 ////
-
-// -----------------------------------------------------------------------------
-// Social strip above the masthead.
-// -----------------------------------------------------------------------------
-.social-navigation {
-	background: #000000;
-
-	&__inner {
-		margin: 0 auto;
-		max-width: 1134px;
-		padding: 0.563rem;
-
-		.social-menu {
-			a {
-				color: #ffffff;
-			}
-		}
-	}
-}
 
 // -----------------------------------------------------------------------------
 // Masthead: logo and primary navigation.
@@ -330,5 +311,17 @@
 
 	a {
 		color: #ffffff;
+	}
+
+	// The social icons sit above the credit, centered.
+	&__social {
+		.social-menu__items {
+			display: flex;
+			justify-content: center;
+			gap: 1rem;
+			list-style: none;
+			margin: 0 0 1.125rem;
+			padding: 0;
+		}
 	}
 }
