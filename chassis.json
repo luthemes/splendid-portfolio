@@ -51,6 +51,7 @@
 				"background": "#000000",
 				"text": "#ffffff"
 			},
+			"hide-on-scroll": false,
 			"position": "top-right"
 		},
 		"post": {

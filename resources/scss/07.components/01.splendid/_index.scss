@@ -300,3 +300,29 @@
 		color: #ffffff;
 	}
 }
+
+// -----------------------------------------------------------------------------
+// Mobile menu: the Menu button stays fixed at the top right, like the
+// original theme's `.menu-toggle`, so it's reachable after scrolling.
+// Chassis's `top-right` preset leaves the button static in the header,
+// where it scrolls away with the page (and hides on scroll-down), so on a
+// phone there was no way to open the menu once past the header.
+// -----------------------------------------------------------------------------
+@media screen and (max-width: 47.98rem) {
+	.app-nav .app-nav__toggle {
+		position: fixed;
+		top: 3.25rem;
+		right: 1rem;
+		left: auto;
+		bottom: auto;
+		z-index: 101;
+	}
+
+	.app-nav--open .app-nav__menu {
+		position: fixed;
+		top: 6rem;
+		right: 1.125rem;
+		left: 1.125rem;
+		bottom: auto;
+	}
+}
