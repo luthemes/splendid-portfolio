@@ -157,6 +157,18 @@
 	}
 }
 
+// The main column stays in the content column on the left-sidebar layout,
+// even when the sidebar is empty. Without this, the grid drops the lone
+// `.app-main` into the narrow sidebar column (20.5rem), and the content
+// comes out about 328px wide.
+@media screen and ( min-width: 64rem ) {
+	.app-content--sidebar-left {
+		.app-main {
+			grid-column: 2;
+		}
+	}
+}
+
 // -----------------------------------------------------------------------------
 // Archive grid.
 // -----------------------------------------------------------------------------
