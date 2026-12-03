@@ -52,7 +52,7 @@
 				"text": "#ffffff"
 			},
 			"hide-on-scroll": false,
-			"position": "top-right"
+			"position": "bottom-left"
 		},
 		"post": {
 			"border": {
