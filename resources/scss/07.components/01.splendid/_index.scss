@@ -3,10 +3,8 @@
 ///
 /// The page skeleton, the menu, posts, widgets, comments and the other shared
 /// pieces come from Chassis, styled by `chassis.json`. This partial holds only
-/// what makes Splendid Portfolio itself: the social strip, the logo and the
-/// header-image hero, the portfolio grid and its captions, and the entry
-/// rules the original theme had (centered headers, sticky posts, the narrow
-/// no-sidebar column).
+/// what makes Splendid Portfolio itself: the social strip, the masthead branding, the portfolio grid and its captions, and the entry
+/// rules the original theme had (centered headers, sticky posts, the narrow no-sidebar column).
 ///
 /// @group  Styles
 /// @author Benjamin Lu <benlumia007@gmail.com>
@@ -44,46 +42,17 @@
 		max-width: 1170px;
 	}
 
-	&__icon {
-		display: block;
-		height: auto;
-		max-width: 100%;
-	}
-
-	&__first-letter {
-		border: 0.125rem solid #000000;
-		color: #ffffff;
-		font-weight: 700;
-		float: left;
-		margin: 0.5rem;
-		line-height: 2.125rem;
-		height: 2.125rem;
-		width: 2.125rem;
-		text-align: center;
-		text-transform: uppercase;
-
-		&:hover {
-			background: #ffffff;
-			color: #000000;
-			border: 0.125rem solid red;
-		}
-	}
-}
-
-// -----------------------------------------------------------------------------
-// Header-image hero under the masthead.
-// -----------------------------------------------------------------------------
-.header-image {
+	// The site title and tagline sit on one line, like Prismatic.
 	&__branding {
-		padding: 10rem 1.125rem;
-		text-align: center;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
 	}
 
 	&__title {
-		font-size: 3.125rem;
+		font-size: 2rem;
 		margin: 0;
 		padding: 0;
-		text-shadow: 0.125rem 0.125rem #000000;
 
 		a {
 			color: #ffffff;
@@ -91,18 +60,9 @@
 		}
 	}
 
-	&__description {
+	&__tagline {
 		color: #ffffff;
-		margin: 0.7rem;
-		text-shadow: 0.125rem 0.125rem #000000;
-	}
-}
-
-@media screen and ( max-width: 600px ) {
-	.header-image {
-		&__branding {
-			padding: 3rem 1.125rem;
-		}
+		margin: 0;
 	}
 }
 

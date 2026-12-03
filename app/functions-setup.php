@@ -50,33 +50,7 @@ add_action( 'after_setup_theme', function() {
 } );
 
 /**
- * Puts the header image behind the hero in the header.
- *
- * The hero's background comes from the header image set in Customize -> Header
- * Image, falling back to the image bundled with the theme.
- *
- * @since  0.0.1
- * @access public
- * @return void
- */
-add_action( 'wp_enqueue_scripts', function() {
-
-	$header_image = esc_url( get_theme_mod( 'header_image', get_theme_file_uri( '/public/images/header-image.jpg' ) ) );
-
-	$custom_css = "
-		.header-image {
-			background: url( {$header_image} );
-			background-position: center;
-			background-repeat: no-repeat;
-			background-size: cover !important;
-		}
-	";
-
-	wp_add_inline_style( 'splendid-portfolio-screen', $custom_css );
-} );
-
-/**
- * Colors the hero title and description with the header text color.
+ * Colors the masthead title and tagline with the header text color.
  *
  * When the header text color is still the default white, nothing is added.
  *
@@ -94,8 +68,8 @@ add_action( 'wp_enqueue_scripts', function() {
 
 	$value      = display_header_text() ? sprintf( 'color: #%s', esc_html( $text_color ) ) : 'display: none;';
 	$custom_css = "
-		.header-image .header-image__title a,
-		.header-image .header-image__description {
+		.app-header .app-header__title a,
+		.app-header .app-header__tagline {
 			{$value}
 		}
 	";
