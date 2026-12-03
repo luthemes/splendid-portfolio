@@ -52,6 +52,11 @@ return [
 	'custom_blog_title'            => __( 'Blog', 'splendid-portfolio' ),
 	'custom_blog_description'      => __( 'Some of my recent posts.', 'splendid-portfolio' ),
 
+	# Handles the home template's hero section.
+	'custom_hero_display'          => false,
+	'custom_hero_title'            => __( 'Our Mission', 'splendid-portfolio' ),
+	'custom_hero_description'      => __( 'Looking for a simple, easy-to-use ClassicPress theme? You\'ve come to the right place. Our themes help you get your website up and running quickly, and they stay current with regular updates. Best of all, they\'re free.', 'splendid-portfolio' ),
+
 	# ----------------------------------------------------------------------
 	# Theme: Footer
 	# ----------------------------------------------------------------------

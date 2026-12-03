@@ -157,6 +157,38 @@ function entry_thumbnail_alignwide() {
 }
 
 /**
+ * Displays the hero title for the home page's hero section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_hero_title() {
+
+	$title = Tools\Mod::get( 'custom_hero_title' );
+
+	if ( $title ) {
+		echo esc_html( $title );
+	}
+}
+
+/**
+ * Displays the hero description for the home page's hero section.
+ *
+ * @since  0.0.1
+ * @access public
+ * @return void
+ */
+function display_hero_description() {
+
+	$description = Tools\Mod::get( 'custom_hero_description' );
+
+	if ( $description ) {
+		echo esc_html( $description );
+	}
+}
+
+/**
  * Displays the portfolio title for the home page's portfolio section.
  *
  * @since  0.0.1

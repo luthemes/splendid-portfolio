@@ -67,6 +67,39 @@
 }
 
 // -----------------------------------------------------------------------------
+// Hero: the home section with a background image, title and description.
+// -----------------------------------------------------------------------------
+.site-hero {
+	&__container {
+		padding: 10rem 1.125rem;
+		text-align: center;
+	}
+
+	&__title {
+		color: #ffffff;
+		font-size: 3.125rem;
+		margin: 0;
+		padding: 0;
+		text-shadow: 0.125rem 0.125rem #000000;
+	}
+
+	&__description {
+		color: #ffffff;
+		margin: 0.7rem auto 0;
+		max-width: 40rem;
+		text-shadow: 0.125rem 0.125rem #000000;
+	}
+}
+
+@media screen and ( max-width: 600px ) {
+	.site-hero {
+		&__container {
+			padding: 3rem 1.125rem;
+		}
+	}
+}
+
+// -----------------------------------------------------------------------------
 // Entries: centered headers, sticky posts, narrow no-sidebar column.
 // -----------------------------------------------------------------------------
 .home,
