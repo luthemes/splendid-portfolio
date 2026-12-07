@@ -15,9 +15,7 @@ namespace SplendidPortfolio\Customize;
 
 use WP_Customize_Manager;
 
-use Backdrop\App;
 use Backdrop\Contracts\Bootable;
-use Backdrop\Tools\Collection;
 
 use function SplendidPortfolio\Vite\asset;
 use Backdrop\Customize\Component as Customize;
@@ -57,16 +55,13 @@ class Component extends Customize implements Bootable {
 		// Enqueue controls script.
 		wp_enqueue_script( 'splendid-portfolio-customize-controls', asset( 'resources/js/customize-controls.js' ), [ 'customize-controls' ], null, true );
 
-		// Set up a new collection to store our JSON.
-		$json = new Collection();
-
-		// Register component controls JSON.
-		foreach ( $this->components as $component ) {
-			App::resolve( $component )->controlsJson( $json );
-		}
-
-		// Pass JSON to the controls script.
-		wp_localize_script( 'splendid-portfolio-customize-controls', 'splendid-portfolioCustomizeControls', $json->jsonSerialize() );
+		// No wp_localize_script() here on purpose: no component provides
+		// controls JSON (controlsJson() is a no-op in every component) and
+		// customize-controls.js never reads a localized object. The old
+		// object name ('splendid-portfolioCustomizeControls') contained
+		// hyphens, which produced invalid JS (`var splendid-portfolio…`).
+		// If a component ever needs JSON, localize it under a valid
+		// camelCase name, e.g. splendidPortfolioCustomizeControls.
 	}
 
 	/**
@@ -81,15 +76,12 @@ class Component extends Customize implements Bootable {
 		// Enqueue preview script.
 		wp_enqueue_script( 'splendid-portfolio-customize-preview', asset( 'resources/js/customize-preview.js' ), [ 'customize-preview' ], null, true );
 
-		// Set up a new collection to store our JSON.
-		$json = new Collection();
-
-		// Register component preview JSON.
-		foreach ( $this->components as $component ) {
-			App::resolve( $component )->previewJson( $json );
-		}
-
-		// Pass JSON to the preview script.
-		wp_localize_script( 'splendid-portfolio-customize-preview', 'splendid-portfolioCustomizePreview', $json->jsonSerialize() );
+		// No wp_localize_script() here on purpose: no component provides
+		// preview JSON (previewJson() is a no-op in every component) and
+		// customize-preview.js never reads a localized object. The old
+		// object name ('splendid-portfolioCustomizePreview') contained
+		// hyphens, which produced invalid JS (`var splendid-portfolio…`).
+		// If a component ever needs JSON, localize it under a valid
+		// camelCase name, e.g. splendidPortfolioCustomizePreview.
 	}
 }

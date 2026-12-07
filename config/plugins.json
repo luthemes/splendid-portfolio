@@ -2,11 +2,13 @@
 	"classicpress-directory-integration": {
 		"label": "ClassicPress Directory Integration",
 		"author": "ClassicPress Community",
-		"description": "Install and update plugins from ClassicPress directory and keep ClassicPress themes updated."
+		"description": "Install and update plugins from ClassicPress directory and keep ClassicPress themes updated.",
+		"download_url": "https://directory.classicpress.net/plugins/classicpress-directory-integration"
 	},
-	"regenerate-thumbnails" : {
+	"regenerate-thumbnails": {
 		"label": "Regenerate Thumbnails",
 		"author": "Alex Mills",
-		"description": "Regenerate Thumbnails allows you to regenerate all thumbnail sizes for one or more images that have been uploaded to your Media Library."
+		"description": "Regenerate Thumbnails allows you to regenerate all thumbnail sizes for one or more images that have been uploaded to your Media Library.",
+		"download_url": "https://wordpress.org/plugins/regenerate-thumbnails/"
 	}
 }

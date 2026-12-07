@@ -58,15 +58,25 @@ class Plugin {
      * Renders the plugin card HTML.
      */
     public function displayCard() {
-        if ( $this->name === 'classicpress-directory-integration/classicpress-directory-integration.php' ) {
-            return;
-        }
+        // The old hard-coded early return that silently hid
+        // classicpress-directory-integration has been removed: it hid
+        // a recommended plugin from the tab with no comment or setting
+        // to explain it. If a plugin ever needs hiding, do it in
+        // config/plugins.json (by leaving it out) or with a filter,
+        // not with a hard-coded path check here.
+        //
+        // IDs must be valid HTML IDs, so sanitise the name: plugin
+        // file paths contain slashes (e.g.
+        // `regenerate-thumbnails/regenerate-thumbnails.php`), which
+        // are invalid in an id / aria-describedby value.
+        $id    = sanitize_key( $this->name() );
+        $label = $this->label() !== '' ? $this->label() : $this->name();
         ?>
-        <div class="plugin-card" aria-describedby="<?php echo esc_attr( sprintf( '%1$s-action %1$s-name', $this->name() ) ) ?>" data-slug="<?php echo esc_attr( $this->name() ) ?>">
+        <div class="plugin-card" aria-describedby="<?php echo esc_attr( sprintf( '%1$s-action %1$s-name', $id ) ) ?>" data-slug="<?php echo esc_attr( $id ) ?>">
 
             <div class="plugin-title" style="padding: 0 1rem">
-                <h2 class="plugin-name" id="<?php echo esc_attr( sprintf( '%s-name', $this->name() ) ) ?>" style="margin-bottom: 0.25rem;">
-                    <?php echo esc_html( $this->label() ) ?>
+                <h2 class="plugin-name" id="<?php echo esc_attr( sprintf( '%s-name', $id ) ) ?>" style="margin-bottom: 0.25rem;">
+                    <?php echo esc_html( $label ) ?>
                 </h2>
                 <?php echo esc_html( wp_strip_all_tags( $this->author() ) ); ?>
             </div>
