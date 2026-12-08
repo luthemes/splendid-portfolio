@@ -18,21 +18,13 @@ if ( SplendidPortfolio\Tools\Mod::get( 'custom_hero_display' ) ) {
 	$engine->display( 'section/hero' );
 }
 
-// The front page's own content. When a static front page is set, its
-// content was previously never shown anywhere on the home page, so a
-// fresh install's home page was just the (by default hidden) sections.
-// Only render it for a static front page: when the front page shows
-// latest posts, the loop is the blog and the blog section covers it.
-if ( 'page' === get_option( 'show_on_front' ) && have_posts() ) {
-	while ( have_posts() ) {
-		the_post();
-		?>
-		<div class="site-home__content entry__content">
-			<?php the_content(); ?>
-		</div>
-		<?php
-	}
-}
+// The front page's own content is intentionally NOT rendered here.
+// The hero section above already shows the mission title/description
+// from the theme mods, and the static front page's content duplicates
+// that text and adds a "Beyond Expectations" promo block, so rendering
+// it here put the same paragraph on the page twice between the hero
+// and the portfolio. The page content itself is left untouched in the
+// database, so it still exists for any other template that uses it.
 
 // The portfolio section, when it is turned on in Customize -> Home Section.
 if ( SplendidPortfolio\Tools\Mod::get( 'custom_portfolio_display' ) ) {
