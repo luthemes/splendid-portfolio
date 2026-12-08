@@ -296,3 +296,113 @@ add_action( 'backdrop/templates/register', function( $templates ) {
 		'post_types' => [ 'page' ],
 	] );
 } );
+
+/**
+ * Displays the theme info box for a single portfolio item.
+ *
+ * Rendered in the Portfolio Sidebar, below the featured image. The slug,
+ * platform and GitHub repo come from the `_tpi_*` post meta set by the
+ * theme-plugin-info meta box, falling back to the post slug, the `auto`
+ * platform and the `luthemes/` repo of the same name — every item in this
+ * portfolio is a luthemes theme. The package caches fetched data for 12
+ * hours, so nothing is fetched live on every render; when no source has
+ * the item, nothing is shown. Rows with no data are omitted (GitHub
+ * reports no active installs, and the ClassicPress Directory leaves them
+ * blank for unreported items).
+ *
+ * There is no Featured checklist: theme-plugin-info 0.1.0 has no stored
+ * features — that is planned for 0.2.0.
+ *
+ * @since  0.0.1
+ * @access public
+ * @param  int  $post_id  Portfolio item ID.
+ * @return void
+ */
+function display_portfolio_info_box( int $post_id ): void {
+
+	if ( ! function_exists( 'Backdrop\\ThemePluginInfo\\theme_info' ) ) {
+		return;
+	}
+
+	$slug = get_post_meta( $post_id, '_tpi_theme_slug', true );
+	$slug = $slug ? sanitize_key( $slug ) : get_post_field( 'post_name', $post_id );
+
+	$platform = get_post_meta( $post_id, '_tpi_platform', true );
+	$platform = $platform ? sanitize_key( $platform ) : 'auto';
+
+	$repo = get_post_meta( $post_id, '_tpi_repo', true );
+	$repo = $repo ? sanitize_text_field( $repo ) : 'luthemes/' . $slug;
+
+	$info = \Backdrop\ThemePluginInfo\theme_info( $slug, [
+		'platform' => $platform,
+		'repo'     => $repo,
+	] );
+
+	if ( ! $info ) {
+		return;
+	}
+
+	// The theme name is the portfolio item's own title. The fetcher's
+	// name comes from the GitHub release title for GitHub-only items,
+	// which is a version number (e.g. "1.0.0"), not the theme name.
+	$rows = [
+		__( 'Theme Name', 'splendid-portfolio' )        => esc_html( get_the_title( $post_id ) ),
+		__( 'Version', 'splendid-portfolio' )           => esc_html( $info->version ),
+		__( 'Updated', 'splendid-portfolio' )           => esc_html( $info->field( 'updated' ) ),
+		__( 'Requires PHP', 'splendid-portfolio' )      => esc_html( $info->requires_php ),
+		__( 'Repository', 'splendid-portfolio' )        => portfolio_info_repository( $info->repository ),
+		__( 'Active Installs', 'splendid-portfolio' )   => esc_html( $info->active_installs ),
+	];
+
+	$rows = array_filter( $rows, static function( $value ) {
+		return '' !== $value;
+	} );
+
+	if ( ! $rows ) {
+		return;
+	}
+	?>
+	<section class="site-portfolio__info" aria-label="<?php esc_attr_e( 'Theme information', 'splendid-portfolio' ); ?>">
+		<dl>
+			<?php foreach ( $rows as $label => $value ) : ?>
+				<div class="site-portfolio__info-row">
+					<dt><?php echo esc_html( $label ); ?></dt>
+					<dd><?php echo $value; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Values are escaped above. ?></dd>
+				</div>
+			<?php endforeach; ?>
+		</dl>
+	</section>
+	<?php
+}
+
+/**
+ * Returns the repository cell for the portfolio info box.
+ *
+ * A repository URL (the GitHub fallback) becomes a link labelled with the
+ * host — "GitHub" for github.com. A plain provider name from the
+ * ClassicPress Directory (e.g. `github`) is shown as-is, capitalised.
+ *
+ * @since  0.0.1
+ * @access public
+ * @param  string  $repository  Repository provider or URL.
+ * @return string               Escaped HTML for the cell, or '' when empty.
+ */
+function portfolio_info_repository( string $repository ): string {
+
+	if ( '' === $repository ) {
+		return '';
+	}
+
+	if ( 0 === strpos( $repository, 'http' ) ) {
+		$host  = (string) wp_parse_url( $repository, PHP_URL_HOST );
+		$label = 'github.com' === $host ? 'GitHub' : $host;
+
+		return sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( $repository ),
+			esc_html( $label )
+		);
+	}
+
+	return esc_html( 'github' === $repository ? 'GitHub' : ucfirst( $repository ) );
+}

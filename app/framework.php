@@ -63,6 +63,9 @@ $theme->provider( SplendidPortfolio\Menu\Provider::class );
 $theme->provider( SplendidPortfolio\Settings\Provider::class );
 $theme->provider( SplendidPortfolio\Sidebar\Provider::class );
 $theme->provider( SplendidPortfolio\Vite\Provider::class );
+// Theme/plugin info: the fetcher, shortcodes, widget and portfolio meta
+// box from backdrop-dev/theme-plugin-info.
+$theme->provider( Backdrop\ThemePluginInfo\Provider::class );
 
 # ------------------------------------------------------------------------------
 # Perform bootstrap actions.

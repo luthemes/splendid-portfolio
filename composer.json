@@ -33,7 +33,8 @@
         "backdrop-dev/theme": "^1.0.7",
         "backdrop-dev/tools": "^1.0.1",
         "backdrop-dev/view": "^1.0.3",
-        "techkodeninja/chassis": "^0.2.0"
+        "techkodeninja/chassis": "^0.2.0",
+        "backdrop-dev/theme-plugin-info": "dev-develop"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "*",
@@ -52,5 +53,12 @@
     },
     "scripts-descriptions": {
         "rename": "Rename the theme using themerename.json. Add -- --dry-run to preview."
-    }
+    },
+    "repositories": [
+        {
+            "name": "theme-plugin-info",
+            "type": "vcs",
+            "url": "https://github.com/backdrop-dev/theme-plugin-info"
+        }
+    ]
 }

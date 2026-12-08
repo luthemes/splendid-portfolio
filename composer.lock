@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "543976e6a25a57fa0b52bbd3688b7dc4",
+    "content-hash": "06087bd891f9627005f039a2201af8c4",
     "packages": [
         {
             "name": "backdrop-dev/attr",
@@ -566,6 +566,60 @@
             },
             "time": "2026-11-23T18:28:05+00:00",
             "published-time": "2026-11-23T18:29:21+00:00"
+        },
+        {
+            "name": "backdrop-dev/theme-plugin-info",
+            "version": "dev-develop",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/backdrop-dev/theme-plugin-info.git",
+                "reference": "821236671c75f9c7014f46f35b574d3edea0295b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/backdrop-dev/theme-plugin-info/zipball/821236671c75f9c7014f46f35b574d3edea0295b",
+                "reference": "821236671c75f9c7014f46f35b574d3edea0295b",
+                "shasum": ""
+            },
+            "require": {
+                "backdrop-dev/framework": "^2.0",
+                "php": ">=7.4"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/functions-helpers.php"
+                ],
+                "psr-4": {
+                    "Backdrop\\ThemePluginInfo\\": "src/"
+                }
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "email": "benlumia007@gmail.com",
+                    "homepage": "https://benjlu.com",
+                    "name": "Benjamin Lu",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Displays information for a theme or plugin — version, last updated, requirements, downloads and active installs — fetched from the ClassicPress Directory, WordPress.org, or GitHub, for ClassicPress and WordPress themes and plugins built on Backdrop.",
+            "homepage": "https://github.com/backdrop-dev/theme-plugin-info",
+            "keywords": [
+                "backdrop",
+                "classicpress",
+                "plugins",
+                "themes",
+                "wordpress"
+            ],
+            "support": {
+                "source": "https://github.com/backdrop-dev/theme-plugin-info/tree/develop",
+                "issues": "https://github.com/backdrop-dev/theme-plugin-info/issues"
+            },
+            "time": "2026-12-08T20:44:51+00:00"
         },
         {
             "name": "backdrop-dev/tools",
@@ -1212,7 +1266,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "backdrop-dev/theme-plugin-info": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
