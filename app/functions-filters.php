@@ -68,6 +68,25 @@ add_filter( 'backdrop/view/content/data', function( $data ) {
 } );
 
 /**
+ * Uses the right sidebar on single portfolio items, regardless of the
+ * global Content -> Layout setting.
+ *
+ * @since  0.0.1
+ * @access public
+ * @param  string  $layout  The global layout slug.
+ * @return string
+ */
+add_filter( 'splendid-portfolio/layout', function( $layout ) {
+
+	if ( is_singular( 'backdrop-portfolio' ) ) {
+		return 'right-sidebar';
+	}
+
+	return $layout;
+
+} );
+
+/**
  * Shows social menu links as icons, with the title kept for screen readers.
  *
  * Looks in `public/svg/social-icons/` for an icon named after the link's site

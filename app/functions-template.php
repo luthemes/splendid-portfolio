@@ -84,7 +84,22 @@ function layout() {
  */
 function has_sidebar( string $location = 'primary' ) {
 
-	return 'no-sidebar' !== layout() && is_active_sidebar( $location );
+	if ( 'no-sidebar' === layout() ) {
+		return false;
+	}
+
+	// The Portfolio Sidebar counts as active on single portfolio items
+	// when the item has a thumbnail, because the thumbnail is rendered
+	// at the top of that sidebar even when it has no widgets.
+	if (
+		'portfolio' === $location
+		&& is_singular( 'backdrop-portfolio' )
+		&& has_post_thumbnail( get_queried_object_id() )
+	) {
+		return true;
+	}
+
+	return is_active_sidebar( $location );
 }
 
 /**
