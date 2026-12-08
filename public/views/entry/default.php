@@ -6,7 +6,9 @@
 		<?php Backdrop\Theme\Entry\display_title( [ 'class' => 'entry__title' ] ); ?>
 		<div class="entry__metadata">
 			<?php Backdrop\Theme\Entry\display_date(); ?>
-			<?php Backdrop\Theme\Entry\display_author( [ 'before' => SplendidPortfolio\sep() ] ); ?>
+			<?php if ( get_the_author() ) : ?>
+				<?php Backdrop\Theme\Entry\display_author( [ 'before' => SplendidPortfolio\sep() ] ); ?>
+			<?php endif; ?>
 			<?php Backdrop\Theme\Entry\display_comments_link( [ 'before' => SplendidPortfolio\sep() ] ); ?>
 		</div>
 	</header>

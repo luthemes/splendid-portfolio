@@ -15,6 +15,15 @@
 					<?php endwhile; ?>
 				</div>
 				<?php wp_reset_postdata(); ?>
+			<?php else : ?>
+				<p><?php esc_html_e( 'No posts yet.', 'splendid-portfolio' ); ?></p>
+			<?php endif; ?>
+
+			<?php $posts_page = get_option( 'page_for_posts' ); ?>
+			<?php if ( $posts_page ) : ?>
+				<p class="site-blog__more">
+					<a href="<?php echo esc_url( get_permalink( $posts_page ) ); ?>"><?php esc_html_e( 'View all posts', 'splendid-portfolio' ); ?></a>
+				</p>
 			<?php endif; ?>
 
 		</div>

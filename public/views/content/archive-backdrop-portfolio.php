@@ -13,9 +13,19 @@
 								<div class="wp-caption">
 									<div class="wp-caption-text">
 										<h2 class="site-portfolio__title"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h2>
-										<?php if ( has_post_thumbnail() ) : ?>
-											<span><?php echo wptexturize( wp_strip_all_tags( get_post( get_post_thumbnail_id() )->post_content ) ); // phpcs:ignore ?></span>
-										<?php endif; ?>
+										<?php
+										// Platform label: each portfolio item already
+										// stores "ClassicPress Theme" or "WordPress
+										// Theme" in the `portfolio_type` post meta.
+										$platform = get_post_meta( get_the_ID(), 'portfolio_type', true );
+
+										if ( $platform ) {
+											printf(
+												'<span class="site-portfolio__platform">%s</span>',
+												esc_html( $platform )
+											);
+										}
+										?>
 									</div>
 								</div>
 							</li>

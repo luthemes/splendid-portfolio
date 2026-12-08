@@ -34,8 +34,6 @@
 								$caption = get_the_title();
 							}
 
-							$thumbnail_id   = get_post_thumbnail_id();
-							$thumbnail_post = $thumbnail_id ? get_post( $thumbnail_id ) : null;
 							?>
 							<li>
 								<?php if ( has_post_thumbnail() ) : ?>
@@ -44,9 +42,19 @@
 								<div class="wp-caption">
 									<div class="wp-caption-text">
 										<h3 class="site-portfolio__title"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( $caption ); ?></a></h3>
-										<?php if ( $thumbnail_post ) : ?>
-											<span><?php echo wptexturize( wp_strip_all_tags( $thumbnail_post->post_content ) ); // phpcs:ignore ?></span>
-										<?php endif; ?>
+									<?php
+									// Platform label: each portfolio item already
+									// stores "ClassicPress Theme" or "WordPress
+									// Theme" in the `portfolio_type` post meta.
+									$platform = get_post_meta( get_the_ID(), 'portfolio_type', true );
+
+									if ( $platform ) {
+										printf(
+											'<span class="site-portfolio__platform">%s</span>',
+											esc_html( $platform )
+										);
+									}
+									?>
 									</div>
 								</div>
 							</li>
