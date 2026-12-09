@@ -324,7 +324,13 @@ function display_portfolio_info_box( int $post_id ): void {
 		return;
 	}
 
-	$slug = get_post_meta( $post_id, '_tpi_theme_slug', true );
+	// A plugin item uses the Plugin slug and the plugin fetcher; a theme
+	// item uses the Theme slug and the theme fetcher. The type comes from
+	// the theme-plugin-info meta box (derived from `portfolio_type`).
+	$is_plugin = class_exists( 'Backdrop\\ThemePluginInfo\\MetaBox' )
+		&& 'plugin' === \Backdrop\ThemePluginInfo\MetaBox::itemType( $post_id );
+
+	$slug = get_post_meta( $post_id, $is_plugin ? '_tpi_plugin_slug' : '_tpi_theme_slug', true );
 	$slug = $slug ? sanitize_key( $slug ) : get_post_field( 'post_name', $post_id );
 
 	$platform = get_post_meta( $post_id, '_tpi_platform', true );
@@ -333,20 +339,25 @@ function display_portfolio_info_box( int $post_id ): void {
 	$repo = get_post_meta( $post_id, '_tpi_repo', true );
 	$repo = $repo ? sanitize_text_field( $repo ) : 'luthemes/' . $slug;
 
-	$info = \Backdrop\ThemePluginInfo\theme_info( $slug, [
-		'platform' => $platform,
-		'repo'     => $repo,
-	] );
+	$info = $is_plugin
+		? \Backdrop\ThemePluginInfo\plugin_info( $slug, [
+			'platform' => $platform,
+			'repo'     => $repo,
+		] )
+		: \Backdrop\ThemePluginInfo\theme_info( $slug, [
+			'platform' => $platform,
+			'repo'     => $repo,
+		] );
 
 	if ( ! $info ) {
 		return;
 	}
 
-	// The theme name is the portfolio item's own title. The fetcher's
+	// The item name is the portfolio item's own title. The fetcher's
 	// name comes from the GitHub release title for GitHub-only items,
-	// which is a version number (e.g. "1.0.0"), not the theme name.
+	// which is a version number (e.g. "1.0.0"), not the item name.
 	$rows = [
-		__( 'Theme Name', 'splendid-portfolio' )        => esc_html( get_the_title( $post_id ) ),
+		__( $is_plugin ? 'Plugin Name' : 'Theme Name', 'splendid-portfolio' ) => esc_html( get_the_title( $post_id ) ),
 		__( 'Version', 'splendid-portfolio' )           => esc_html( $info->version ),
 		__( 'Updated', 'splendid-portfolio' )           => esc_html( $info->field( 'updated' ) ),
 		__( 'Requires PHP', 'splendid-portfolio' )      => esc_html( $info->requires_php ),
@@ -362,7 +373,7 @@ function display_portfolio_info_box( int $post_id ): void {
 		return;
 	}
 	?>
-	<section class="site-portfolio__info" aria-label="<?php esc_attr_e( 'Theme information', 'splendid-portfolio' ); ?>">
+	<section class="site-portfolio__info" aria-label="<?php echo esc_attr( $is_plugin ? __( 'Plugin information', 'splendid-portfolio' ) : __( 'Theme information', 'splendid-portfolio' ) ); ?>">
 		<dl>
 			<?php foreach ( $rows as $label => $value ) : ?>
 				<div class="site-portfolio__info-row">
